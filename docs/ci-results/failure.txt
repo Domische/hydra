@@ -1,0 +1,55 @@
+$ npm ci --no-audit --no-fund
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+
+added 372 packages in 11s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+exit 0
+$ npm run lint
+
+> hydra-front@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run test:coverage
+
+> hydra-front@0.0.0 test:coverage
+> vitest --run --coverage
+
+
+ RUN  v5.1.2 frontend
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  08:52:49
+   Duration  889ms (environment 89%, transform 4%, worker 4%, import 1%, tests 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |    81.81 |     100 |     100 |
+ repositories      |     100 |       80 |     100 |     100 |
+  ...Repository.ts |     100 |    66.66 |     100 |     100 | 16-25
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 53/53 )
+Branches     : 81.81% ( 18/22 )
+Functions    : 100% ( 25/25 )
+Lines        : 100% ( 48/48 )
+================================================================================
+exit 0
+$ npm run build && test -s dist/index.html
+
+> hydra-front@0.0.0 build
+> tsc -b && vite build
+
+src/ci-demo.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.
+exit 2
+No dist/index.html. Version skipped.

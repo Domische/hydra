@@ -1,0 +1,68 @@
+$ npm ci --no-audit --no-fund
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+
+added 372 packages in 4s
+exit 0
+$ npm run lint
+
+> hydra-front@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run test:coverage
+
+> hydra-front@0.0.0 test:coverage
+> vitest --run --coverage
+
+
+ RUN  v5.1.2 frontend
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  08:52:58
+   Duration  923ms (environment 88%, transform 4%, worker 4%, import 2%, tests 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |    81.81 |     100 |     100 |
+ repositories      |     100 |       80 |     100 |     100 |
+  ...Repository.ts |     100 |    66.66 |     100 |     100 | 16-25
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 53/53 )
+Branches     : 81.81% ( 18/22 )
+Functions    : 100% ( 25/25 )
+Lines        : 100% ( 48/48 )
+================================================================================
+exit 0
+$ npm run build && test -s dist/index.html
+
+> hydra-front@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 896 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.46 kB │ gzip:   0.29 kB
+dist/assets/index-Q3MIlbdv.css    121.95 kB │ gzip:  23.08 kB
+dist/assets/index-BMyqsuLG.js   2,148.12 kB │ gzip: 643.40 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 788ms
+exit 0
+$ version="hydra-${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}-${GITHUB_SHA:0:8}"
+echo "name=$version" >> "$GITHUB_OUTPUT"
+printf '%s\n%s\n' "$version" "$GITHUB_SHA" > dist/VERSION.txt
+
+exit 0
