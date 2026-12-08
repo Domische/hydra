@@ -72,11 +72,16 @@
 }
 
 .project-card {
+  min-width: 0;
   min-height: 143px;
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #1c1935, #141226);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: 0.2s;
 }
 
@@ -190,7 +195,11 @@
   padding: 17px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #1c1935, #141226);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: 0.2s;
 }
 
@@ -241,7 +250,7 @@
 .board-preview div {
   height: 6px;
   border-radius: 10px;
-  background: #343052;
+  background: var(--border);
 }
 
 .board-preview div:first-child {
@@ -485,7 +494,7 @@
 .text-button {
   border: none;
   background: transparent;
-  color: #b995ff;
+  color: var(--accent);
   font-size: 13px;
   cursor: pointer;
 }

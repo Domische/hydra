@@ -76,7 +76,6 @@ export function Topbar({
               placeholder="Поиск по доскам"
               aria-label="Поиск по доскам"
             />
-            <span className="topbar-search-shortcut">⌘K</span>
           </label>
 
           {searchOpen && (

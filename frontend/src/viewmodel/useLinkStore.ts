@@ -12,9 +12,9 @@ interface LinkState {
   loading: boolean;
   loadLinks: () => Promise<void>;
   addLink: (
-    sourceBoardId: string,
-    targetBoardId: string
-  ) => Promise<void>;
+  sourceBoardId: string,
+  targetBoardId: string
+) => Promise<boolean>;
   deleteLink: (id: string) => Promise<void>;
 }
 
@@ -34,31 +34,35 @@ export const useLinkStore = create<LinkState>((set) => ({
   },
 
   addLink: async (sourceBoardId, targetBoardId) => {
-    if (sourceBoardId === targetBoardId) return;
+  if (sourceBoardId === targetBoardId) return false;
 
-    const existingLinks = await linkService.getAllLinks();
+  const existingLinks = await linkService.getAllLinks();
 
-    const alreadyExists = existingLinks.some(
-      (link) =>
-        link.sourceBoardId === sourceBoardId &&
-        link.targetBoardId === targetBoardId
-    );
+  const alreadyExists = existingLinks.some(
+    (link) =>
+      (link.sourceBoardId === sourceBoardId &&
+        link.targetBoardId === targetBoardId) ||
+      (link.sourceBoardId === targetBoardId &&
+        link.targetBoardId === sourceBoardId)
+  );
 
-    if (alreadyExists) return;
+  if (alreadyExists) return false;
 
-    const link: LinkComponent = {
-      id: crypto.randomUUID(),
-      sourceBoardId,
-      targetBoardId,
-      createdAt: new Date().toISOString(),
-    };
+  const link: LinkComponent = {
+    id: crypto.randomUUID(),
+    sourceBoardId,
+    targetBoardId,
+    createdAt: new Date().toISOString(),
+  };
 
-    await linkService.addLink(link);
+  await linkService.addLink(link);
 
-    set((state) => ({
-      links: [...state.links, link],
-    }));
-  },
+  set((state) => ({
+    links: [...state.links, link],
+  }));
+
+  return true;
+},
 
   deleteLink: async (id) => {
     await linkService.deleteLink(id);

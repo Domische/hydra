@@ -50,3 +50,13 @@
   --tl-color-warning: #f5a000;
   --tl-color-danger: #ff6b6b;
 }
+
+/* Светлая тема: делаем подсказки фигур контрастными и читаемыми. */
+:root[data-theme="light"] .board-canvas .tl-theme__light,
+:root[data-theme="light"] .board-canvas .tl-theme__dark {
+  /* Светлый фон всплывающих подсказок. */
+  --tl-color-tooltip: var(--bg-card);
+
+  /* Тёмный текст, хорошо читаемый на светлом фоне. */
+  --tl-color-text-shadow: var(--text-primary);
+}

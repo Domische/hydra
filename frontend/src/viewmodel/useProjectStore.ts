@@ -15,6 +15,7 @@ interface ProjectState {
   createProject: (title: string) => Promise<void>;
   renameProject: (id: string, title: string) => Promise<void>;
   updateProject: (project: Project) => Promise<void>;
+  toggleProjectFavorite: (id: string) => Promise<void>;
   duplicateProject: (id: string) => Promise<void>;
   archiveProject: (id: string) => Promise<void>;
   deleteProject: (id: string) => Promise<void>;
@@ -80,6 +81,26 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
     }));
   },
 
+  toggleProjectFavorite: async (id) => {
+  const project = get().projects.find((item) => item.id === id);
+
+  if (!project) return;
+
+  const updatedProject: Project = {
+    ...project,
+    isFavorite: !project.isFavorite,
+    updatedAt: new Date().toISOString(),
+  };
+
+  await projectService.updateProject(updatedProject);
+
+  set((state) => ({
+    projects: state.projects.map((item) =>
+      item.id === id ? updatedProject : item
+    ),
+  }));
+},
+
   duplicateProject: async (id) => {
     const originalProject = get().projects.find(
       (item) => item.id === id
@@ -95,6 +116,7 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
       id: newProjectId,
       title: `${originalProject.title} (копия)`,
       isArchived: false,
+      isFavorite: false,
       createdAt: now,
       updatedAt: now,
     };

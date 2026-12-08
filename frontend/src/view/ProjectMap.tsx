@@ -233,11 +233,17 @@ export function ProjectMap({
       return;
     }
 
-    await addLink(connectionStart, boardId);
-    setConnectionStart(null);
-    setConnectMode(false);
-    setSelectedBoardId(boardId);
-    setMessage("Связь между досками создана.");
+    const created = await addLink(connectionStart, boardId);
+
+setConnectionStart(null);
+setConnectMode(false);
+setSelectedBoardId(boardId);
+
+setMessage(
+  created
+    ? "Связь между досками создана."
+    : "Такая связь между этими досками уже существует."
+);
   };
 
   const startConnection = () => {
@@ -274,7 +280,7 @@ export function ProjectMap({
           }}
           disabled={!selectedBoard}
         >
-          {connectMode ? "Отменить" : "↗ Добавить связь"}
+          {connectMode ? "Отменить" : "Добавить связь"}
         </button>
       </div>
 
@@ -372,8 +378,7 @@ export function ProjectMap({
               >
                 <div className="project-map-card-top">
                   <span className="project-map-card-icon">▦</span>
-                  <h3>{board.title}</h3>
-                  <span className="project-map-card-menu">•••</span>
+                  <h3>{board.title}</h3>                  
                 </div>
 
                 <div className="project-map-card-preview">
@@ -503,7 +508,7 @@ export function ProjectMap({
                     className="project-map-add-link"
                     onClick={startConnection}
                   >
-                    ↗ Добавить связь
+                    Добавить связь
                   </button>
                 </div>
               )}

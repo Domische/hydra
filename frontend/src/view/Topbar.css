@@ -249,3 +249,62 @@
     gap: 8px;
   }
 }
+
+:root[data-theme="light"] .topbar {
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .topbar-search {
+  background: var(--bg-input);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .topbar-search input {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .topbar-search input::placeholder {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .topbar-icon-button {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .topbar-icon-button:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .topbar-dropdown {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .topbar-search-results > button,
+:root[data-theme="light"] .topbar-profile-menu > button {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .topbar-search-results > button:hover,
+:root[data-theme="light"] .topbar-profile-menu > button:hover {
+  background: var(--bg-card-hover);
+}
+
+/* Кнопка возврата в светлой теме */
+:root[data-theme="light"] .topbar-back-button {
+  background: var(--accent-soft);
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .topbar-back-button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px rgba(137, 82, 237, 0.12);
+}
