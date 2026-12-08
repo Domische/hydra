@@ -549,3 +549,163 @@
     border-left: 0;
   }
 }
+
+
+/* Светлая тема — карта проекта */
+
+:root[data-theme="light"] .project-map-toolbar h2,
+:root[data-theme="light"] .project-map-card-top h3,
+:root[data-theme="light"] .project-map-sidebar-heading h3,
+:root[data-theme="light"] .project-map-property strong,
+:root[data-theme="light"] .project-map-link-name,
+:root[data-theme="light"] .project-map-tabs button.active,
+:root[data-theme="light"] .project-map-empty h3 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .project-map-toolbar p,
+:root[data-theme="light"] .project-map-hint,
+:root[data-theme="light"] .project-map-card-footer,
+:root[data-theme="light"] .project-map-property span,
+:root[data-theme="light"] .project-map-no-links,
+:root[data-theme="light"] .project-map-sidebar-placeholder,
+:root[data-theme="light"] .project-map-empty {
+  color: var(--text-secondary);
+}
+
+/* Фон карты */
+
+:root[data-theme="light"] .project-map-content {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .project-map {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#d8d2e5 1px, transparent 1px);
+}
+
+/* Карточки досок */
+
+:root[data-theme="light"] .project-map-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+  box-shadow: 0 7px 24px rgba(40, 30, 70, 0.08);
+}
+
+:root[data-theme="light"] .project-map-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 9px 28px rgba(90, 57, 160, 0.12);
+}
+
+:root[data-theme="light"] .project-map-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+:root[data-theme="light"] .project-map-card.connection-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+:root[data-theme="light"] .project-map-card-preview {
+  background: var(--bg-input);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .project-map-preview-lines span {
+  background: #dcd7e9;
+}
+
+:root[data-theme="light"] .project-map-preview-lines span:first-child {
+  background: #79a8e8;
+}
+
+/* Правая панель */
+
+:root[data-theme="light"] .project-map-sidebar {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .project-map-sidebar-icon {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .project-map-sidebar-heading > button,
+:root[data-theme="light"] .project-map-link-delete {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .project-map-tabs {
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .project-map-tabs button {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .project-map-tabs button span {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .project-map-property,
+:root[data-theme="light"] .project-map-link-item {
+  background: var(--bg-input);
+  border-color: var(--border);
+}
+
+/* Кнопки и сообщения */
+
+:root[data-theme="light"] .project-map-connect,
+:root[data-theme="light"] .project-map-add-link {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .project-map-connect:hover,
+:root[data-theme="light"] .project-map-connect.active,
+:root[data-theme="light"] .project-map-add-link:hover {
+  background: var(--accent);
+  color: white;
+}
+
+:root[data-theme="light"] .project-map-message {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .project-map-card-footer button {
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .project-map-card-footer button:hover {
+  background: var(--accent-soft);
+}
+
+/* Линии связей */
+
+:root[data-theme="light"] .project-map-line-shadow {
+  stroke: rgba(139, 92, 246, 0.15);
+}
+
+:root[data-theme="light"] .project-map-line {
+  stroke: #9665e8;
+}
+
+:root[data-theme="light"] .project-map-connection-point {
+  fill: #c5a4ff;
+  stroke: #9665e8;
+}
+
+/* Пустая карта */
+
+:root[data-theme="light"] .project-map-empty div {
+  color: var(--accent);
+}

@@ -24,6 +24,17 @@ const pageTitles: Record<string, string> = {
 
 function App() {
   const [activePage, setActivePage] = useState("boards");
+  
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+  const savedTheme = localStorage.getItem("hydra-theme");
+
+  return savedTheme === "light" ? "light" : "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("hydra-theme", theme);
+  }, [theme]);
 
   const selectBoard = useBoardStore((state) => state.selectBoard);
   const boards = useBoardStore((state) => state.boards);
@@ -37,8 +48,18 @@ function App() {
   const archiveProject = useProjectStore((state) => state.archiveProject);
   const deleteProject = useProjectStore((state) => state.deleteProject);
   const updateProject = useProjectStore((state) => state.updateProject);
+  const toggleProjectFavorite = useProjectStore(
+  (state) => state.toggleProjectFavorite
+  );
 
   const favoriteBoards = boards.filter((board) => board.isFavorite);
+  const favoriteProjects = projects.filter(
+  (project) => project.isFavorite && !project.isArchived
+);
+
+const [favoriteFilter, setFavoriteFilter] = useState<
+  "all" | "boards" | "projects"
+>("all");
   const archivedProjects = projects.filter((project) => project.isArchived);
 
   const isProjectPage = activePage.startsWith("project:");
@@ -160,7 +181,24 @@ function App() {
                   <div>
                     <div className="project-header-title">
                       <h1>{activeProject.title}</h1>
-                      <span className="project-header-star">★</span>
+                      <button
+  className={`project-header-star ${
+    activeProject.isFavorite ? "active" : ""
+  }`}
+  onClick={() => void toggleProjectFavorite(activeProject.id)}
+  title={
+    activeProject.isFavorite
+      ? "Убрать проект из избранного"
+      : "Добавить проект в избранное"
+  }
+  aria-label={
+    activeProject.isFavorite
+      ? "Убрать проект из избранного"
+      : "Добавить проект в избранное"
+  }
+>
+  ★
+</button>
                     </div>
 
                     <p>
@@ -226,32 +264,116 @@ function App() {
             />
           )}
 
-          {activePage === "favorites" && (
-            <div className="card">
-              <h2>Избранное</h2>
+          
 
-              {favoriteBoards.length === 0 ? (
-                <p>Здесь пока нет избранных досок.</p>
-              ) : (
-                <ul>
-                  {favoriteBoards.map((board) => (
-                    <li key={board.id}>
-                      <button onClick={() => handleOpenBoard(board.id)}>
-                        {board.title}
-                      </button>
+{activePage === "favorites" && (
+  <div className="favorites-page">
+    <div className="favorites-header">
+      <div className="favorites-title-row">
+        <h2>Избранное</h2>
+        <span className="favorites-total">
+          {favoriteBoards.length + favoriteProjects.length}
+        </span>
+      </div>
+      <p>Только отмеченные доски и проекты</p>
+    </div>
 
-                      <button
-                        onClick={() => void toggleFavorite(board.id)}
-                        title="Убрать из избранного"
-                      >
-                        ★
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
+    <div className="favorites-tabs">
+      <button
+        className={favoriteFilter === "all" ? "active" : ""}
+        onClick={() => setFavoriteFilter("all")}
+      >
+        Все <span>{favoriteBoards.length + favoriteProjects.length}</span>
+      </button>
+
+      <button
+        className={favoriteFilter === "boards" ? "active" : ""}
+        onClick={() => setFavoriteFilter("boards")}
+      >
+        Доски <span>{favoriteBoards.length}</span>
+      </button>
+
+      <button
+        className={favoriteFilter === "projects" ? "active" : ""}
+        onClick={() => setFavoriteFilter("projects")}
+      >
+        Проекты <span>{favoriteProjects.length}</span>
+      </button>
+    </div>
+
+    <div className="favorites-grid">
+      {(favoriteFilter === "all" || favoriteFilter === "projects") &&
+        favoriteProjects.map((project) => (
+          <div className="favorite-board-card" key={`project-${project.id}`}>
+            <button
+              className="favorite-board-open"
+              onClick={() => setActivePage(`project:${project.id}`)}
+            >
+              <span className="favorite-board-icon">▱</span>
+              <span className="favorite-board-title">{project.title}</span>
+              
+            </button>
+
+            <button
+              className="favorite-remove"
+              onClick={() => void toggleProjectFavorite(project.id)}
+              title="Убрать проект из избранного"
+              aria-label={`Убрать проект ${project.title} из избранного`}
+            >
+              ★
+            </button>
+          </div>
+        ))}
+
+      {(favoriteFilter === "all" || favoriteFilter === "boards") &&
+        favoriteBoards.map((board) => (
+          <div className="favorite-board-card" key={`board-${board.id}`}>
+            <button
+              className="favorite-board-open"
+              onClick={() => handleOpenBoard(board.id)}
+            >
+              <span className="favorite-board-icon">▦</span>
+              <span className="favorite-board-title">{board.title}</span>
+              
+            </button>
+
+            <button
+              className="favorite-remove"
+              onClick={() => void toggleFavorite(board.id)}
+              title="Убрать доску из избранного"
+              aria-label={`Убрать доску ${board.title} из избранного`}
+            >
+              ★
+            </button>
+          </div>
+        ))}
+    </div>
+
+    {favoriteBoards.length + favoriteProjects.length === 0 && (
+      <div className="favorites-empty">
+        <span>☆</span>
+        <h3>Пока ничего нет</h3>
+        <p>Добавляйте проекты и доски в избранное.</p>
+      </div>
+    )}
+
+    {favoriteFilter === "boards" && favoriteBoards.length === 0 && (
+      <div className="favorites-empty">
+        <h3>Нет избранных досок</h3>
+        <p>Отмечайте доски звёздочкой, чтобы они появились здесь.</p>
+      </div>
+    )}
+
+    {favoriteFilter === "projects" && favoriteProjects.length === 0 && (
+      <div className="favorites-empty">
+        <h3>Нет избранных проектов</h3>
+        <p>Отмечайте проекты звёздочкой, чтобы они появились здесь.</p>
+      </div>
+    )}
+  </div>
+)}
+
+
 
           {activePage === "archive" && (
             <div className="card">
@@ -300,11 +422,48 @@ function App() {
           )}
 
           {activePage === "settings" && (
-            <div className="card">
-              <h2>Настройки</h2>
-              <p>Здесь будут настройки приложения.</p>
-            </div>
-          )}
+  <div className="settings-page">
+    <div className="settings-header">
+      <h1>Настройки</h1>
+      <p>Параметры оформления приложения</p>
+    </div>
+
+    <div className="settings-content">
+      <div className="settings-tabs">
+        <button className="settings-tab active">
+          ⚙ Общее
+        </button>
+      </div>
+
+      <div className="card settings-card">
+        <h2>Общее</h2>
+
+        <div className="theme-setting">
+          <h3>Тема оформления</h3>
+          <p>Выберите удобное оформление Hydra</p>
+
+          <div className="theme-options">
+            <button
+              className={`theme-option ${theme === "light" ? "active" : ""}`}
+              onClick={() => setTheme("light")}
+            >
+              <span>☀</span>
+              Светлая
+            </button>
+
+            <button
+              className={`theme-option ${theme === "dark" ? "active" : ""}`}
+              onClick={() => setTheme("dark")}
+            >
+              <span>☾</span>
+              Тёмная
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
 
           {activePage === "profile" && (
             <div className="card profile-page">

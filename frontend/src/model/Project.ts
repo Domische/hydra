@@ -5,6 +5,7 @@ export interface Project {
   description: string;
   color: string;
   isArchived: boolean;
+  isFavorite?: boolean;
   createdAt: string;
   updatedAt: string;
 }
