@@ -1,0 +1,380 @@
+.hydra-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--border, #2b2545);
+  border-radius: 14px;
+  background: var(--bg-card, #19162e);
+  color: var(--text-primary, #f1efff);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.hydra-widget--missing {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted, #706987);
+}
+
+.hydra-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hydra-widget__title {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hydra-widget__title--editable {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 650;
+  line-height: inherit;
+  text-align: left;
+  cursor: text;
+}
+
+.hydra-widget__title--editable:hover,
+.hydra-widget__title--editable:focus-visible {
+  border-bottom-color: var(--text-muted, #706987);
+  outline: none;
+}
+
+.hydra-widget__title-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--accent, #8548f5);
+  border-radius: 6px;
+  outline: none;
+  background: var(--bg-input, #211d38);
+  color: var(--text-primary, #f1efff);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.hydra-widget__badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft, rgba(133, 72, 245, 0.15));
+  color: #b995ff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.hydra-widget__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.hydra-widget__button {
+  padding: 6px 10px;
+  border: 1px solid var(--border, #2b2545);
+  border-radius: 8px;
+  background: var(--bg-input, #211d38);
+  color: var(--text-primary, #f1efff);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hydra-widget__button:hover {
+  border-color: var(--accent, #8548f5);
+}
+
+.hydra-widget__button--active {
+  border-color: var(--accent, #8548f5);
+  background: var(--accent-soft, rgba(133, 72, 245, 0.15));
+  color: #b995ff;
+}
+
+.hydra-widget__input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #2b2545);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg-input, #211d38);
+  color: var(--text-primary, #f1efff);
+  font-size: 12px;
+}
+
+.hydra-widget__input:focus {
+  border-color: var(--accent, #8548f5);
+}
+
+.hydra-widget__input::placeholder {
+  color: var(--text-muted, #706987);
+}
+
+/* Таймер */
+
+.hydra-timer__display {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 54px;
+  font-variant-numeric: tabular-nums;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hydra-timer__display--finished {
+  color: var(--success, #42c99a);
+}
+
+/* Остановленный таймер: время можно изменить кликом по нему. */
+.hydra-timer__display--button {
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: text;
+}
+
+.hydra-timer__display--button:not(:disabled):hover,
+.hydra-timer__display--button:not(:disabled):focus-visible {
+  background: var(--bg-card-hover, #211c3b);
+  outline: none;
+}
+
+.hydra-timer__display--button:disabled {
+  cursor: default;
+}
+
+.hydra-timer__display-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--accent, #8548f5);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg-input, #211d38);
+  color: inherit;
+  font-family: inherit;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.hydra-timer__display-input--invalid,
+.hydra-timer__display-input--invalid:focus {
+  border-color: #ff6b6b;
+  color: #ffb3b3;
+}
+
+.hydra-timer__display-input::placeholder {
+  color: var(--text-muted, #706987);
+}
+
+/* Список задач */
+
+.hydra-tasks__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.hydra-tasks__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 7px;
+}
+
+.hydra-tasks__item:hover {
+  background: var(--bg-card-hover, #211c3b);
+}
+
+.hydra-tasks__label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hydra-tasks__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hydra-tasks__label input {
+  flex-shrink: 0;
+  accent-color: var(--accent, #8548f5);
+  cursor: pointer;
+}
+
+.hydra-tasks__item.is-done .hydra-tasks__label span {
+  color: var(--text-muted, #706987);
+  text-decoration: line-through;
+}
+
+.hydra-tasks__remove {
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #706987);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hydra-tasks__remove:hover {
+  color: #ff6b6b;
+}
+
+.hydra-tasks__empty {
+  margin: 0;
+  color: var(--text-muted, #706987);
+  font-size: 12px;
+}
+
+/* Ссылка на доску */
+
+.hydra-board-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--border, #2b2545);
+  border-radius: 14px;
+  background: var(--bg-card, #19162e);
+  color: var(--text-primary, #f1efff);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left;
+  cursor: default;
+  transition: 0.2s;
+}
+
+/* Наведение меняет только кликабельную зону, не всю карточку. */
+
+/* Зона перехода: иконка и текст подсвечиваются вместе. */
+.hydra-board-link__action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.hydra-board-link__action:hover {
+  background: var(--bg-card-hover, #211c3b);
+}
+
+/* Зоны перехода: курсор-рука только здесь. */
+.hydra-board-link__icon,
+.hydra-board-link__text {
+  cursor: pointer;
+}
+
+.hydra-board-link__icon:focus-visible,
+.hydra-board-link__text:focus-visible {
+  outline: 2px solid var(--accent, #8548f5);
+  outline-offset: 2px;
+}
+
+/* Не настроенная ссылка: выбор доски вместо перехода. */
+.hydra-board-link--picker {
+  cursor: default;
+}
+
+.hydra-board-link--picker:hover {
+  border-color: var(--border, #2b2545);
+  background: var(--bg-card, #19162e);
+}
+
+.hydra-board-link__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-soft, rgba(133, 72, 245, 0.15));
+  color: var(--accent, #8548f5);
+  font-size: 20px;
+}
+
+.hydra-board-link__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hydra-board-link__title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hydra-board-link__hint {
+  color: var(--text-muted, #706987);
+  font-size: 11px;
+}
+
+.hydra-board-link__select {
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border, #2b2545);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg-input, #211d38);
+  color: var(--text-primary, #f1efff);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.hydra-board-link__select:focus {
+  border-color: var(--accent, #8548f5);
+}

@@ -374,35 +374,6 @@
 }
 
 
-.project-page-layout {
-  display: flex;
-  align-items: stretch;
-  gap: 24px;
-  width: 100%;
-  min-height: 680px;
-}
-
-.project-page-layout > aside {
-  flex: 0 0 250px;
-}
-
-.project-page-layout .project-map-wrapper {
-  flex: 1;
-  min-width: 0;
-}
-
-@media (max-width: 900px) {
-  .project-page-layout {
-    flex-direction: column;
-  }
-
-  .project-page-layout > aside {
-    flex-basis: auto;
-    width: 100%;
-  }
-}
-
-
 /* Страница проекта */
 
 .project-page {
@@ -494,14 +465,6 @@
 
 .project-header-add-board span {
   font-size: 20px;
-}
-
-/* На странице проекта карта занимает всё свободное место */
-
-.project-page .project-map-wrapper {
-  width: 100%;
-  min-width: 0;
-  flex: 1;
 }
 
 @media (max-width: 760px) {

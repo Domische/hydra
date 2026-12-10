@@ -1,0 +1,122 @@
+.graph-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.graph-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.graph-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 24px;
+}
+
+.graph-header p {
+  max-width: 680px;
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.graph-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.graph-legend__item b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.graph-legend__item::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  content: "";
+}
+
+.graph-legend__item--board::before {
+  background: #a16bff;
+}
+
+.graph-legend__item--widget::before {
+  background: #20c76b;
+}
+
+.graph-legend__item--link::before {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #a16bff;
+}
+
+.graph-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--bg-card);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+.graph-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  transform: translate(-50%, -50%);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.graph-empty span {
+  color: var(--accent);
+  font-size: 38px;
+}
+
+.graph-empty h2 {
+  margin: 10px 0 6px;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.graph-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.graph-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}

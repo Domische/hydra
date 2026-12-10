@@ -1,5 +1,8 @@
 import type { TLComponents } from "tldraw";
 import { tldrawConfig } from "./config";
+import { HydraToolbar } from "./HydraToolbar";
+import { HydraContextMenu } from "./HydraContextMenu";
+import { HydraStylePanel } from "./StylePanel";
 
 function buildComponents(): TLComponents {
   const disabled: Record<string, null> = {};
@@ -8,7 +11,12 @@ function buildComponents(): TLComponents {
     disabled[name] = null;
   }
 
-  return disabled as unknown as TLComponents;
+  return {
+    ...(disabled as unknown as TLComponents),
+    Toolbar: HydraToolbar,
+    ContextMenu: HydraContextMenu,
+    StylePanel: HydraStylePanel,
+  };
 }
 
 /**

@@ -1,0 +1,132 @@
+.widget-graph-panel {
+  display: flex;
+  flex: 0 0 380px;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.widget-graph-panel--fullscreen {
+  position: fixed;
+  inset: 0;
+  /* Выше интерфейса tldraw, иначе его панели видны поверх графа. */
+  z-index: 700;
+  flex-basis: auto;
+  border-left: 0;
+  background: var(--bg-main, var(--bg-card));
+}
+
+.widget-graph-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.widget-graph-panel__titles {
+  min-width: 0;
+}
+
+.widget-graph-panel__eyebrow {
+  color: var(--text-muted, #706987);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.widget-graph-panel__titles h2 {
+  margin: 4px 0 2px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widget-graph-panel__titles p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.widget-graph-panel__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.widget-graph-panel__actions button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-input, transparent);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.widget-graph-panel__actions button:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.widget-graph-panel__canvas {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+
+.widget-graph-panel--fullscreen .widget-graph-panel__canvas {
+  min-height: 0;
+}
+
+.widget-graph-panel__empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  transform: translate(-50%, -50%);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.widget-graph-panel__empty span {
+  color: var(--accent);
+  font-size: 30px;
+}
+
+.widget-graph-panel__empty h3 {
+  margin: 8px 0 4px;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.widget-graph-panel__empty p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.widget-graph-panel__hint {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .widget-graph-panel {
+    flex-basis: 300px;
+  }
+}

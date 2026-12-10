@@ -1,0 +1,9 @@
+.force-graph {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.force-graph canvas {
+  display: block;
+}
