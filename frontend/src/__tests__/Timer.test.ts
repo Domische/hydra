@@ -3,6 +3,7 @@ import {
   MAX_TIMER_MS,
   formatDuration,
   parseDurationInput,
+  timerRemaining,
 } from "../tldraw/widgets/timer";
 
 describe("parseDurationInput", () => {
@@ -53,5 +54,30 @@ describe("formatDuration", () => {
 
   it("formats hours when present", () => {
     expect(formatDuration(3_600_000 + 2 * 60_000 + 3_000)).toBe("1:02:03");
+  });
+});
+
+describe("timerRemaining", () => {
+  const base = { kind: "timer" as const, durationMs: 60_000 };
+
+  it("counts down from the end time while running", () => {
+    expect(
+      timerRemaining({ ...base, remainingMs: 60_000, endAt: 70_000 }, 10_000)
+    ).toBe(60_000);
+  });
+
+  it("stops at zero after the end time", () => {
+    expect(
+      timerRemaining({ ...base, remainingMs: 60_000, endAt: 70_000 }, 90_000)
+    ).toBe(0);
+  });
+
+  it("shows the stored time while paused", () => {
+    expect(
+      timerRemaining({ ...base, remainingMs: 30_000, endAt: null }, 10_000)
+    ).toBe(30_000);
+    expect(
+      timerRemaining({ ...base, remainingMs: -5, endAt: null }, 10_000)
+    ).toBe(0);
   });
 });

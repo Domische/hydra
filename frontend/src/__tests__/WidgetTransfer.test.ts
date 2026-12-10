@@ -80,6 +80,37 @@ describe("widget records lifetime", () => {
 
     expect(widgetStore.get(queued.widgetId)).not.toBeNull();
   });
+
+  it("ignores broken documents and records without widgets", () => {
+    const created = widgetStore.create("timer", "Таймер", timerData);
+
+    localStorage.setItem("hydra-board-document:a", "{not-json");
+    localStorage.setItem("hydra-board-document:b", JSON.stringify({}));
+    localStorage.setItem(
+      "hydra-board-document:c",
+      JSON.stringify({
+        document: {
+          store: {
+            "shape:doc": { typeName: "document", props: {} },
+            "shape:empty": {
+              typeName: "shape",
+              props: { widgetId: "" },
+            },
+            "shape:number": {
+              typeName: "shape",
+              props: { widgetId: 7 },
+            },
+          },
+        },
+      })
+    );
+
+    expect([...collectUsedWidgetIds()]).toEqual([]);
+
+    cleanupUnusedWidgets();
+
+    expect(widgetStore.get(created.widgetId)).toBeNull();
+  });
 });
 
 describe("copyShapesToBoard", () => {
