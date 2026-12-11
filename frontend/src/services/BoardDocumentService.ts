@@ -1,3 +1,4 @@
+import { storage } from "../adapters/workspaceStorage";
 import type { TLEditorSnapshot } from "tldraw";
 
 const storageKey = (boardId: string) => `hydra-board-document:${boardId}`;
@@ -5,7 +6,7 @@ const storageKey = (boardId: string) => `hydra-board-document:${boardId}`;
 export const boardDocumentService = {
   load(boardId: string): TLEditorSnapshot | null {
     try {
-      const raw = localStorage.getItem(storageKey(boardId));
+      const raw = storage.getItem(storageKey(boardId));
       return raw ? (JSON.parse(raw) as TLEditorSnapshot) : null;
     } catch {
       return null;
@@ -14,7 +15,7 @@ export const boardDocumentService = {
 
   save(boardId: string, snapshot: TLEditorSnapshot): void {
     try {
-      localStorage.setItem(storageKey(boardId), JSON.stringify(snapshot));
+      storage.setItem(storageKey(boardId), JSON.stringify(snapshot));
     } catch {
       // Хранилище может быть переполнено или недоступно — холст продолжает работать в памяти.
     }

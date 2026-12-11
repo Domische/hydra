@@ -1,3 +1,4 @@
+import { storage } from "../adapters/workspaceStorage";
 import type { Board } from "../model/Board";
 import type { WidgetKind } from "../model/Widget";
 import { widgetStore } from "./WidgetStoreService";
@@ -130,21 +131,21 @@ function referencesFromQueue(
 export function collectBoardReferences(): BoardReference[] {
   const result: BoardReference[] = [];
 
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
 
     if (!key) continue;
 
     if (key.startsWith(BOARD_DOCUMENT_PREFIX)) {
       referencesFromSnapshot(
-        localStorage.getItem(key),
+        storage.getItem(key),
         key.slice(BOARD_DOCUMENT_PREFIX.length),
         result
       );
     } else if (key.startsWith(PENDING_PREFIX)) {
       // Скопированная ссылка ещё ждёт открытия доски.
       referencesFromQueue(
-        localStorage.getItem(key),
+        storage.getItem(key),
         key.slice(PENDING_PREFIX.length),
         result
       );
@@ -161,8 +162,8 @@ export function collectBoardReferences(): BoardReference[] {
 export function collectBoardWidgets(): Map<string, Map<string, number>> {
   const result = new Map<string, Map<string, number>>();
 
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
 
     if (!key) continue;
 
@@ -170,14 +171,14 @@ export function collectBoardWidgets(): Map<string, Map<string, number>> {
       const boardId = key.slice(BOARD_DOCUMENT_PREFIX.length);
       const counts = result.get(boardId) ?? new Map<string, number>();
 
-      countFromSnapshot(localStorage.getItem(key), counts);
+      countFromSnapshot(storage.getItem(key), counts);
       result.set(boardId, counts);
     } else if (key.startsWith(PENDING_PREFIX)) {
       // Скопированная фигура ещё ждёт открытия доски.
       const boardId = key.slice(PENDING_PREFIX.length);
       const counts = result.get(boardId) ?? new Map<string, number>();
 
-      countFromQueue(localStorage.getItem(key), counts);
+      countFromQueue(storage.getItem(key), counts);
       result.set(boardId, counts);
     }
   }
