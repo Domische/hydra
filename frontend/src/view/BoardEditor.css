@@ -22,3 +22,32 @@
   flex: 1;
   padding: 30px;
 }
+
+/* Группа виджетов: одна группа, всегда последняя в панели. */
+.board-canvas .tlui-main-toolbar__tools > .tlui-row > .tlui-main-toolbar__group {
+  order: 1;
+  gap: 2px;
+  margin-inline-start: 4px;
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--tl-color-divider);
+}
+
+/* tldraw ставит пограничный инструмент и в панель, и в «Подробнее».
+   Прячем его копию в «Подробнее». */
+.board-canvas
+  .tlui-main-toolbar__overflow-content
+  > :nth-child(1 of [data-toolbar-visible="true"]) {
+  display: none;
+}
+
+/* Линия между виджетами и кнопкой «Подробнее». */
+.board-canvas
+  .tlui-main-toolbar__tools:has(.tlui-main-toolbar__overflow)
+  > .tlui-row
+  > .tlui-main-toolbar__group {
+  margin-inline-end: 4px;
+  padding-inline-end: 6px;
+  border-inline-end: 1px solid var(--tl-color-divider);
+}
+
+

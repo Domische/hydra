@@ -13,6 +13,7 @@ const menuItems = [
   { id: "workspace", icon: "▦", label: "Рабочее пространство" },
   { id: "boards", icon: "▣", label: "Мои доски" },
   { id: "favorites", icon: "☆", label: "Избранное" },
+  { id: "graph", icon: "◈", label: "Граф связей" },
   { id: "team", icon: "♧", label: "Команда" },
 ];
 
@@ -123,7 +124,14 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
             <button
               key={item.id}
               className={`sidebar-link ${
-                activePage === item.id ? "active" : ""
+                item.id === "graph"
+                  ? activePage === "graph" ||
+                    activePage.startsWith("graph:")
+                    ? "active"
+                    : ""
+                  : activePage === item.id
+                    ? "active"
+                    : ""
               }`}
               onClick={() => onNavigate(item.id)}
             >

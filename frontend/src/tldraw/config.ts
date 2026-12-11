@@ -1,4 +1,5 @@
 import type { TLUiComponents } from "tldraw";
+import { HYDRA_ICONS } from "./icons";
 
 /**
  * Единственное место, где настраивается встроенный интерфейс tldraw.
@@ -25,6 +26,13 @@ export const TOOL_IDS = [
 ] as const;
 
 export type TldrawToolId = (typeof TOOL_IDS)[number];
+
+/** Инструменты виджетов. Показываются в стандартной панели tldraw. */
+export const WIDGET_TOOL_IDS = {
+  timer: "hydra-timer-tool",
+  tasks: "hydra-tasklist-tool",
+  boardLink: "hydra-board-link-tool",
+} as const;
 
 export type TldrawComponentName = keyof TLUiComponents;
 
@@ -64,9 +72,23 @@ export const tldrawConfig: TldrawAppConfig = {
     "DebugMenu",
   ],
 
-  // Пример: свои иконки инструментов.
-  // icons: { "tool-pencil": "/icons/pencil.svg" },
-  icons: {},
+  icons: { ...HYDRA_ICONS },
 
-  translations: {},
+  // Подписи своих инструментов и пунктов меню.
+  translations: {
+    ru: {
+      "tool.hydra-timer": "Таймер",
+      "tool.hydra-tasklist": "Список задач",
+      "tool.hydra-board-link": "Ссылка на доску",
+      "context-menu.hydra-copy-to-board": "Скопировать на доску",
+      "context-menu.hydra-board-link": "Ссылка на доску",
+    },
+    en: {
+      "tool.hydra-timer": "Timer",
+      "tool.hydra-tasklist": "Task list",
+      "tool.hydra-board-link": "Board link",
+      "context-menu.hydra-copy-to-board": "Copy to board",
+      "context-menu.hydra-board-link": "Board link",
+    },
+  },
 };

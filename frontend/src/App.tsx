@@ -4,17 +4,19 @@ import { Sidebar } from "./view/Sidebar";
 import { Topbar } from "./view/Topbar";
 import { BoardList } from "./view/BoardList";
 import { BoardEditor } from "./view/BoardEditor";
-import { ProjectMap } from "./view/ProjectMap";
 import { Workspace } from "./view/Workspace";
+import { Graph } from "./view/Graph";
 import { ProjectSettingsModal } from "./view/ProjectSettingsModal";
 import { useBoardStore } from "./viewmodel/useBoardStore";
 import { useProjectStore } from "./viewmodel/useProjectStore";
+import { boardNavigation } from "./services/BoardNavigation";
 import "./App.css";
 import "./AppLayout.css";
 
 const pageTitles: Record<string, string> = {
   workspace: "Рабочее пространство",
   boards: "Мои доски",
+  graph: "Граф связей",
   favorites: "Избранное",
   team: "Команда",
   settings: "Настройки",
@@ -65,6 +67,7 @@ const [favoriteFilter, setFavoriteFilter] = useState<
   const isProjectPage = activePage.startsWith("project:");
   const isProjectSettingsPage = activePage.startsWith("project-settings:");
   const isBoardPage = activePage.startsWith("board:");
+  const isGraphPage = activePage === "graph";
 
   const activeProjectId = isProjectPage
     ? activePage.replace("project:", "")
@@ -99,6 +102,17 @@ const [favoriteFilter, setFavoriteFilter] = useState<
     }
   }, [activeBoardId, selectedBoardId, selectBoard]);
 
+  // Фигура-ссылка на доске не знает про состояние приложения,
+  // поэтому открывает доску через сервис навигации.
+  useEffect(
+    () =>
+      boardNavigation.subscribe((boardId) => {
+        selectBoard(boardId);
+        setActivePage(`board:${boardId}`);
+      }),
+    [selectBoard]
+  );
+
   const handleOpenBoard = (boardId: string) => {
     selectBoard(boardId);
     setActivePage(`board:${boardId}`);
@@ -131,7 +145,9 @@ const [favoriteFilter, setFavoriteFilter] = useState<
     setActivePage(`project:${project.id}`);
   };
 
-  const currentTitle = isProjectSettingsPage
+  const currentTitle = isGraphPage
+    ? "Граф связей"
+    : isProjectSettingsPage
     ? "Настройки проекта"
     : isBoardPage
       ? activeBoard?.title ?? "Доска"
@@ -223,12 +239,8 @@ const [favoriteFilter, setFavoriteFilter] = useState<
                 </button>
               </div>
 
-              <ProjectMap
-                key={activeProject.id}
+              <Graph
                 projectId={activeProject.id}
-                boards={boards.filter(
-                  (board) => board.projectId === activeProject.id
-                )}
                 onOpenBoard={handleOpenBoard}
               />
             </div>
@@ -253,6 +265,8 @@ const [favoriteFilter, setFavoriteFilter] = useState<
               </button>
             </div>
           )}
+
+          {isGraphPage && <Graph onOpenBoard={handleOpenBoard} />}
 
           {activePage === "workspace" && (
             <Workspace
