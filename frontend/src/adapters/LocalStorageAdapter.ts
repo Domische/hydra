@@ -1,7 +1,8 @@
+import { storage } from "./workspaceStorage";
 
 export class LocalStorageAdapter {
   get<T>(key: string): T | null {
-    const value = localStorage.getItem(key);
+    const value = storage.getItem(key);
 
     if (!value) {
       return null;
@@ -15,10 +16,10 @@ export class LocalStorageAdapter {
   }
 
   set<T>(key: string, value: T): void {
-    localStorage.setItem(key, JSON.stringify(value));
+    storage.setItem(key, JSON.stringify(value));
   }
 
   remove(key: string): void {
-    localStorage.removeItem(key);
+    storage.removeItem(key);
   }
 }

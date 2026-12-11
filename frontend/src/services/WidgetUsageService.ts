@@ -1,3 +1,4 @@
+import { storage } from "../adapters/workspaceStorage";
 import { pendingShapeService } from "./PendingShapeService";
 import { widgetStore } from "./WidgetStoreService";
 
@@ -35,11 +36,11 @@ function collectFromSnapshot(raw: string | null, into: Set<string>): void {
 export function collectUsedWidgetIds(): Set<string> {
   const used = new Set<string>();
 
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
 
     if (key?.startsWith(BOARD_DOCUMENT_PREFIX)) {
-      collectFromSnapshot(localStorage.getItem(key), used);
+      collectFromSnapshot(storage.getItem(key), used);
     }
   }
 
