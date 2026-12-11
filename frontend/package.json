@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "test": "vitest --run",
     "test:coverage": "vitest --run --coverage",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:server": "vite --mode server",
+    "build:server": "tsc -b && vite build --mode server"
   },
   "dependencies": {
     "@tldraw/assets": "^5.6.2",

@@ -28,14 +28,15 @@ function App() {
   const [activePage, setActivePage] = useState("boards");
   
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-  const savedTheme = localStorage.getItem("hydra-theme");
+  let savedTheme: string | null = null;
+  try { savedTheme = localStorage.getItem("hydra-theme"); } catch { /* use the default theme */ }
 
   return savedTheme === "light" ? "light" : "dark";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("hydra-theme", theme);
+    try { localStorage.setItem("hydra-theme", theme); } catch { /* theme stays active in memory */ }
   }, [theme]);
 
   const selectBoard = useBoardStore((state) => state.selectBoard);

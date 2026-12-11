@@ -1,3 +1,4 @@
+import { storage } from "../adapters/workspaceStorage";
 import type { Editor, TLShapePartial } from "tldraw";
 
 /**
@@ -18,7 +19,7 @@ const key = (boardId: string) => `${PREFIX}${boardId}`;
 
 function read(boardId: string): PendingShape[] {
   try {
-    const raw = localStorage.getItem(key(boardId));
+    const raw = storage.getItem(key(boardId));
     const parsed: unknown = raw ? JSON.parse(raw) : [];
 
     return Array.isArray(parsed) ? (parsed as PendingShape[]) : [];
@@ -33,7 +34,7 @@ export const pendingShapeService = {
 
     const next = [...read(boardId), ...shapes];
 
-    localStorage.setItem(key(boardId), JSON.stringify(next));
+    storage.setItem(key(boardId), JSON.stringify(next));
   },
 
   list(boardId: string): PendingShape[] {
@@ -41,21 +42,21 @@ export const pendingShapeService = {
   },
 
   clear(boardId: string): void {
-    localStorage.removeItem(key(boardId));
+    storage.removeItem(key(boardId));
   },
 
   take(boardId: string): PendingShape[] {
     const shapes = read(boardId);
 
-    localStorage.removeItem(key(boardId));
+    storage.removeItem(key(boardId));
 
     return shapes;
   },
 
   /** Учитывает виджеты из очереди: они тоже держат запись живой. */
   collectWidgetIds(into: Set<string>): void {
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const storageKey = localStorage.key(index);
+    for (let index = 0; index < storage.length; index += 1) {
+      const storageKey = storage.key(index);
 
       if (!storageKey?.startsWith(PREFIX)) continue;
 

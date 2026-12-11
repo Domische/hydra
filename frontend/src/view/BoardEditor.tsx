@@ -127,17 +127,25 @@ export function BoardEditor() {
       cleanupUnusedWidgets();
     };
 
+    const flushPending = () => {
+      if (saveTimeout !== undefined) {
+        window.clearTimeout(saveTimeout);
+        saveTimeout = undefined;
+        save();
+      }
+    };
+    window.addEventListener("beforeunload", flushPending, true);
     const unsubscribe = editor.store.listen(
       () => {
         window.clearTimeout(saveTimeout);
-        saveTimeout = window.setTimeout(save, SAVE_DELAY_MS);
+        saveTimeout = window.setTimeout(flushPending, SAVE_DELAY_MS);
       },
       { scope: "document", source: "user" }
     );
 
     return () => {
-      window.clearTimeout(saveTimeout);
-      save();
+      window.removeEventListener("beforeunload", flushPending, true);
+      flushPending();
       unsubscribe();
       editorRef.current = null;
     };

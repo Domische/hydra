@@ -1,3 +1,4 @@
+import { storage } from "../adapters/workspaceStorage";
 import type {
   WidgetData,
   WidgetKind,
@@ -27,7 +28,7 @@ function parse<T>(raw: string | null): T | null {
 }
 
 function readIndex(): WidgetSummary[] {
-  return parse<WidgetSummary[]>(localStorage.getItem(indexKey)) ?? [];
+  return parse<WidgetSummary[]>(storage.getItem(indexKey)) ?? [];
 }
 
 function writeIndex(record: WidgetRecord): void {
@@ -48,14 +49,14 @@ function writeIndex(record: WidgetRecord): void {
     index.push(summary);
   }
 
-  localStorage.setItem(indexKey, JSON.stringify(index));
+  storage.setItem(indexKey, JSON.stringify(index));
 }
 
 function readWidget(widgetId: string): WidgetRecord | null {
   if (!cache.has(widgetId)) {
     cache.set(
       widgetId,
-      parse<WidgetRecord>(localStorage.getItem(widgetKey(widgetId)))
+      parse<WidgetRecord>(storage.getItem(widgetKey(widgetId)))
     );
   }
 
@@ -73,7 +74,7 @@ function notify(widgetId: string, record: WidgetRecord | null): void {
  * слушатель `storage` дополняет `subscribe`.
  */
 function ensureStorageListener(): void {
-  if (storageListenerAttached) return;
+  if (storageListenerAttached || import.meta.env.VITE_HYDRA_SERVER === "true") return;
 
   storageListenerAttached = true;
 
@@ -111,7 +112,7 @@ export const widgetStore = {
   },
 
   save(record: WidgetRecord): void {
-    localStorage.setItem(widgetKey(record.widgetId), JSON.stringify(record));
+    storage.setItem(widgetKey(record.widgetId), JSON.stringify(record));
     cache.set(record.widgetId, record);
     writeIndex(record);
     notify(record.widgetId, record);
@@ -148,9 +149,9 @@ export const widgetStore = {
   },
 
   remove(widgetId: string): void {
-    localStorage.removeItem(widgetKey(widgetId));
+    storage.removeItem(widgetKey(widgetId));
     cache.delete(widgetId);
-    localStorage.setItem(
+    storage.setItem(
       indexKey,
       JSON.stringify(
         readIndex().filter((item) => item.widgetId !== widgetId)
