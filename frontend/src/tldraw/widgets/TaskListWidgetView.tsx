@@ -67,10 +67,7 @@ export function TaskListWidgetView({ widgetId }: { widgetId: string }) {
         </span>
       </div>
 
-      <ul
-        className="hydra-tasks__list"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
+      <ul className="hydra-tasks__list">
         {tasks.map((task) => (
           <li
             key={task.id}
@@ -104,10 +101,7 @@ export function TaskListWidgetView({ widgetId }: { widgetId: string }) {
         <p className="hydra-tasks__empty">Пока нет задач</p>
       )}
 
-      <div
-        className="hydra-widget__row"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
+      <div className="hydra-widget__row">
         <input
           className="hydra-widget__input"
           value={draft}

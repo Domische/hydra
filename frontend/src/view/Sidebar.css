@@ -314,18 +314,18 @@
 }
 
 .project-context-menu {
-  position: absolute;
-  z-index: 30;
+  position: fixed;
+  z-index: 1000;
   top: 42px;
   right: 5px;
   display: flex;
   flex-direction: column;
   width: 205px;
   padding: 6px;
-  border: 1px solid #393452;
+  border: 1px solid #e8e3f0;
   border-radius: 11px;
-  background: #1b1932;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 }
 
 .project-context-menu button {
@@ -571,4 +571,34 @@
 
 :root[data-theme="light"] .sidebar-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
+}
+
+/* Светлая тема: меню действий проекта */
+:root[data-theme="light"] .project-context-menu {
+  background: #ffffff;
+  border-color: #e8e3f0;
+  box-shadow: 0 8px 25px rgba(35, 25, 60, 0.15);
+}
+
+:root[data-theme="light"] .project-context-menu button {
+  color: #454052;
+  background: transparent;
+}
+
+:root[data-theme="light"] .project-context-menu button:hover {
+  background: #f2edfc;
+  color: #8246e8;
+}
+
+:root[data-theme="light"] .project-context-menu .delete-project-action {
+  color: #e56b78;
+}
+
+:root[data-theme="light"] .project-menu-divider {
+  background: #e8e3f0;
+}
+
+:root[data-theme="light"] .project-menu-button:hover {
+  background: #f2edfc;
+  color: #8246e8;
 }

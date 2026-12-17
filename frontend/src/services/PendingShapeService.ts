@@ -37,6 +37,46 @@ export const pendingShapeService = {
     storage.setItem(key(boardId), JSON.stringify(next));
   },
 
+    copy(sourceBoardId: string, targetBoardId: string): void {
+    const shapes = read(sourceBoardId);
+
+    if (!shapes.length) return;
+
+    storage.setItem(key(targetBoardId), JSON.stringify(shapes));
+  },
+
+  remapBoardLinks(
+    boardId: string,
+    boardIdMap: Map<string, string>
+  ): void {
+    const shapes = read(boardId);
+
+    if (!shapes.length) return;
+
+    const updatedShapes = shapes.map((shape) => {
+      if (
+        shape.type !== "hydra-board-link" ||
+        typeof shape.props.boardId !== "string"
+      ) {
+        return shape;
+      }
+
+      const newBoardId = boardIdMap.get(shape.props.boardId);
+
+      if (!newBoardId) return shape;
+
+      return {
+        ...shape,
+        props: {
+          ...shape.props,
+          boardId: newBoardId,
+        },
+      };
+    });
+
+    storage.setItem(key(boardId), JSON.stringify(updatedShapes));
+  },
+
   list(boardId: string): PendingShape[] {
     return read(boardId);
   },
