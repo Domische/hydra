@@ -46,10 +46,10 @@ export function Graph({ onOpenBoard, projectId }: GraphProps) {
     const timer = window.setTimeout(() => {
       setGraph(
         buildGeneralGraph(boards, {
-          // В графе проекта не показываем виджеты из других проектов.
-          includeUnplacedWidgets: !projectId,
-        })
-      );
+        // Не показываем виджеты, которые не размещены ни на одной доске.
+        includeUnplacedWidgets: false,
+     })
+);
     }, 0);
 
     return () => window.clearTimeout(timer);

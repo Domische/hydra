@@ -140,7 +140,7 @@ export function buildGeneralGraph(
   boards: Board[],
   options: GeneralGraphOptions = {}
 ): GeneralGraph {
-  const includeUnplacedWidgets = options.includeUnplacedWidgets ?? true;
+  const includeUnplacedWidgets = options.includeUnplacedWidgets ?? false;
   const boardIds = new Set(boards.map((board) => board.id));
   const boardWidgets = collectBoardWidgets();
   const widgetTitles = new Map(
@@ -184,7 +184,9 @@ export function buildGeneralGraph(
   });
 
   for (const widget of widgetStore.list()) {
-    if (!includeUnplacedWidgets && !owners.has(widget.widgetId)) continue;
+  if (!owners.has(widget.widgetId)) {
+    if (!includeUnplacedWidgets) continue;
+  }
 
     nodes.push({
       id: widgetNodeId(widget.widgetId),

@@ -342,7 +342,11 @@ function fitText(
   return `${result}…`;
 }
 
-function drawNode(node: FgNode, ctx: CanvasRenderingContext2D) {
+function drawNode(
+  node: FgNode,
+  ctx: CanvasRenderingContext2D,
+  isLightTheme: boolean
+) {
   const x = node.x ?? 0;
   const y = node.y ?? 0;
   const { width, height } = liveNodeSize(node);
@@ -356,7 +360,7 @@ function drawNode(node: FgNode, ctx: CanvasRenderingContext2D) {
   ctx.stroke();
 
   ctx.font = `${NODE_FONT_WEIGHT} ${NODE_FONT}px ${FONT_FAMILY}`;
-  ctx.fillStyle = COLORS.text;
+  ctx.fillStyle = isLightTheme ? "#30264A" : "#F1EFFF";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(fitText(ctx, node.label, width - NODE_PADDING * 0.6), x, y);
@@ -397,6 +401,24 @@ export function ForceGraphView({
     undefined
   );
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const [isLightTheme, setIsLightTheme] = useState(
+  () => document.documentElement.getAttribute("data-theme") === "light"
+);
+
+useEffect(() => {
+  const observer = new MutationObserver(() => {
+    setIsLightTheme(
+      document.documentElement.getAttribute("data-theme") === "light"
+    );
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  return () => observer.disconnect();
+}, []);
   const collisionForce = useMemo(() => createCollisionForce(), []);
   const needsFitRef = useRef(true);
 
@@ -542,7 +564,7 @@ export function ForceGraphView({
           nodeLabel={(node) =>
             node.meta ? `${node.label} · ${node.meta}` : node.label
           }
-          nodeCanvasObject={drawNode}
+          nodeCanvasObject={(node, ctx) => drawNode(node, ctx, isLightTheme)}
           nodePointerAreaPaint={drawNodePointerArea}
           linkColor={(link) =>
             link.kind === "link"

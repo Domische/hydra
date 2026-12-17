@@ -1,10 +1,11 @@
-
+import { cleanupUnusedWidgets } from "../services/WidgetUsageService";
 import { create } from "zustand";
 import type { Board } from "../model/Board";
 import { BoardRepository } from "../repositories/BoardRepository";
 import { CachedBoardRepository } from "../repositories/CachedBoardRepository";
 import { BoardService } from "../services/BoardService";
 import { boardDocumentService } from "../services/BoardDocumentService";
+import { pendingShapeService } from "../services/PendingShapeService";
 
 const repository = new CachedBoardRepository(new BoardRepository());
 const boardService = new BoardService(repository);
@@ -22,7 +23,7 @@ interface BoardState {
   duplicateBoardToProject: (
     id: string,
     projectId: string
-  ) => Promise<void>;
+  ) => Promise<Board | undefined>;
   moveBoardToProject: (
     boardId: string,
     projectId: string | null
@@ -111,6 +112,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     );
 
     boardDocumentService.copy(id, newBoard.id);
+    pendingShapeService.copy(id, newBoard.id);
 
     set((state) => ({
       boards: [...state.boards, newBoard],
@@ -131,10 +133,13 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     );
 
     boardDocumentService.copy(id, newBoard.id);
+    pendingShapeService.copy(id, newBoard.id);
 
     set((state) => ({
       boards: [...state.boards, newBoard],
     }));
+
+    return newBoard;
   },
 
   moveBoardToProject: async (boardId, projectId) => {
@@ -158,12 +163,24 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   },
 
   deleteBoard: async (id) => {
-    await boardService.deleteBoard(id);
+  // 1. Удаляем саму доску из хранилища.
+  await boardService.deleteBoard(id);
 
-    set((state) => ({
-      boards: state.boards.filter((board) => board.id !== id),
-      selectedBoardId:
-        state.selectedBoardId === id ? null : state.selectedBoardId,
-    }));
-  },
+  // 2. Удаляем документ доски с фигурами и виджетами.
+  boardDocumentService.remove(id);
+
+  // 3. Удаляем отложенные фигуры этой доски.
+  pendingShapeService.clear(id);
+
+  // 4. Удаляем только те виджеты,
+  // которые больше не используются на других досках.
+  cleanupUnusedWidgets();
+
+  // 5. Обновляем состояние приложения.
+  set((state) => ({
+    boards: state.boards.filter((board) => board.id !== id),
+    selectedBoardId:
+      state.selectedBoardId === id ? null : state.selectedBoardId,
+  }));
+},
 }));

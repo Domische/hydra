@@ -34,6 +34,10 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
     activeProjectId ? [activeProjectId] : []
   );
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [menuPosition, setMenuPosition] = useState<{
+  top: number;
+  left: number;
+} | null>(null);
 
   const projects = useProjectStore((state) => state.projects);
   const createProject = useProjectStore((state) => state.createProject);
@@ -183,11 +187,30 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
 
                       <button
                         className="project-menu-button"
-                        onClick={() =>
-                          setOpenMenuId(
-                            openMenuId === project.id ? null : project.id
-                          )
-                        }
+                        onClick={(event) => {
+  if (openMenuId === project.id) {
+    setOpenMenuId(null);
+    return;
+  }
+
+  const rect = event.currentTarget.getBoundingClientRect();
+
+  const menuHeight = 210;
+  const menuWidth = 205;
+
+  const top =
+    window.innerHeight - rect.bottom < menuHeight
+      ? Math.max(8, rect.top - menuHeight - 6)
+      : rect.bottom + 6;
+
+  const left = Math.max(
+    8,
+    Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8)
+  );
+
+  setMenuPosition({ top, left });
+  setOpenMenuId(project.id);
+}}
                         title="Действия с проектом"
                         aria-label={`Действия с проектом ${project.title}`}
                       >
@@ -196,7 +219,13 @@ export function Sidebar({ activePage, onNavigate }: SidebarProps) {
                     </div>
 
                     {openMenuId === project.id && (
-                      <div className="project-context-menu">
+                      <div
+                        className="project-context-menu"
+                        style={{
+                        top: menuPosition?.top ?? 0,
+                        left: menuPosition?.left ?? 0,
+                      }}
+>
                         <button
                           onClick={() =>
                             void handleRenameProject(project.id, project.title)

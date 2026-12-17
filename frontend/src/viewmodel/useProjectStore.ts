@@ -1,4 +1,5 @@
-
+import { pendingShapeService } from "../services/PendingShapeService";
+import { boardDocumentService } from "../services/BoardDocumentService";
 import { create } from "zustand";
 import type { Project } from "../model/Project";
 import { ProjectRepository } from "../repositories/ProjectRepository";
@@ -133,11 +134,38 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
       (board) => board.projectId === id
     );
 
-    for (const board of originalBoards) {
-      await useBoardStore
-        .getState()
-        .duplicateBoardToProject(board.id, newProjectId);
-    }
+    // Сопоставляем ID исходных и новых досок.
+const boardIdMap = new Map<string, string>();
+
+// Этап 1. Создаём все копии досок.
+for (const board of originalBoards) {
+  const duplicatedBoard = await useBoardStore
+    .getState()
+    .duplicateBoardToProject(board.id, newProjectId);
+
+  if (duplicatedBoard) {
+    boardIdMap.set(board.id, duplicatedBoard.id);
+  }
+}
+
+// Этап 2. Переназначаем ссылки на новые доски.
+for (const originalBoard of originalBoards) {
+  const newBoardId = boardIdMap.get(originalBoard.id);
+
+  if (newBoardId) {
+    // Исправляем ссылки в основном документе.
+    boardDocumentService.remapBoardLinks(
+      newBoardId,
+      boardIdMap
+    );
+
+    // Исправляем ссылки во временной очереди фигур.
+    pendingShapeService.remapBoardLinks(
+      newBoardId,
+      boardIdMap
+    );
+  }
+}
   },
 
   archiveProject: async (id) => {
